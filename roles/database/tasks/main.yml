@@ -1,0 +1,31 @@
+- name: Installer MariaDB Debian 
+apt: 
+name: - mariadb-server - python3-pymysql 
+state: present 
+when: ansible_os_family == "Debian" - name: Installer MariaDB Fedora 
+dnf:
+
+  name: 
+     - mariadb-server 
+     - python3-PyMySQL 
+   state: present 
+ when: ansible_os_family == "RedHat" 
+ - name: Demarrer MariaDB 
+ service: 
+   name: mariadb 
+   state: started 
+   enabled: yes 
+ - name: Creer base 
+ mysql_db: 
+   name: "{{ db_name }}" 
+   state: present 
+   login_user: root 
+   login_password: "{{ db_root_password }}" 
+ - name: Creer utilisateur DB 
+ mysql_user: 
+   name: "{{ db_user }}" 
+   password: "{{ db_password }}" 
+   priv: "{{ db_name }}.*:ALL" 
+   state: present 
+   login_user: root 
+   login_password: "{{ db_root_password }}"

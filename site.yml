@@ -1,0 +1,8 @@
+- name: Configuration serveurs Linux 
+hosts: linux 
+become: yes 
+roles: - linux_common - webserver - database - name: Configuration serveur Windows 
+hosts: windows
+
+
+roles: - windows_iis

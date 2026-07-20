@@ -1,0 +1,22 @@
+- name: Installer IIS 
+ win_feature: 
+   name: Web-Server 
+   state: present 
+
+
+- name: Demarrer IIS 
+win_service: 
+name: W3SVC 
+state: started - name: Creer dossier application 
+win_file: 
+path: C:\CompanyApp 
+state: directory - name: Deployer page HTML 
+win_copy: 
+content: "<h1>Company Windows Server</h1>" 
+dest: C:\CompanyApp\index.html - name: Ouvrir firewall port 80 
+win_firewall_rule: 
+name: HTTP 
+localport: 80 
+action: allow 
+direction: in 
+protocol: TCP 

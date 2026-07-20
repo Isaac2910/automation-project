@@ -1,0 +1,13 @@
+apache_service: "{{ 'apache2' if ansible_os_family == 'Debian' else 'httpd' }}" 
+debian_packages: - apache2
+
+ - php 
+ - libapache2-mod-php 
+ - git 
+ - curl 
+ 
+redhat_packages: 
+ - httpd 
+ - php 
+ - git 
+ - curl

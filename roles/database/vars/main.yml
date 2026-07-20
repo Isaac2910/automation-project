@@ -1,0 +1,4 @@
+db_root_password: RootPass123! 
+db_name: company_db 
+db_user: company_user 
+db_password: Company123! 

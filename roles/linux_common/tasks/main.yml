@@ -1,0 +1,12 @@
+- name: Mise à jour Debian 
+apt: 
+update_cache: yes 
+when: ansible_os_family == "Debian" - name: Mise à jour Fedora 
+dnf: 
+update_cache: yes 
+when: ansible_os_family == "RedHat" - name: Créer utilisateur devops 
+user: 
+name: devops 
+groups: sudo 
+shell: /bin/bash 
+state: present
